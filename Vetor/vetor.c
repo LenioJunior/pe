@@ -24,6 +24,31 @@ void aguardar()
     getchar();
 }
 
+void buscarNumero(int vetor[], int todos)
+{
+    int numero;
+    printf("Informe um número para buscar:\n");
+    scanf("%d", &numero);
+    int encontrado = -1;
+
+    for (int contador = 0; contador < 10; contador++)
+    {
+        if (vetor[contador] == numero)
+        {
+            printf("Número '%d' encontrado na posição '%d'.\n", numero, contador + 1);
+            encontrado = 1;
+            if (!todos)
+            {
+                break;
+            }
+        }
+    }
+    if (encontrado == -1)
+    {
+        printf("Número %d não encontrado no vetor\n", numero);
+    }    
+}
+
 int main()
 {
     int numero, contador, opcao = -1, minimo = 10000000, maximo = -10000000;
@@ -44,21 +69,7 @@ int main()
         switch (opcao)
         {
         case 1:
-            printf("Informe um número para buscar:\n");
-            scanf("%d", &numero);
-
-            for (contador = 0; contador < 10; contador++)
-            {
-                if (vetor[contador] == numero)
-                {
-                    printf("Número %d encontrado na posição %d.\n", numero, contador + 1);
-                    break;
-                }
-            }
-            if (contador >= 10)
-            {
-                printf("Número %d não encontrado no vetor\n", numero);
-            }
+            buscarNumero(vetor, 0);
             aguardar();
             break;
         case 2:
@@ -112,22 +123,7 @@ int main()
             aguardar();
             break;
         case 5:
-            printf("Informe um número para buscar:\n");
-            scanf("%d", &numero);
-            int encontrado = -1;
-
-            for (contador = 0; contador < 10; contador++)
-            {
-                if (vetor[contador] == numero)
-                {
-                    printf("Número '%d' encontrado na posição '%d'.\n", numero, contador + 1);
-                    encontrado = 0;
-                }
-            }
-            if (encontrado == -1)
-            {
-                printf("Número %d não encontrado no vetor\n", numero);
-            }
+            buscarNumero(vetor, 1);
             aguardar();
             break;
         case 6:
